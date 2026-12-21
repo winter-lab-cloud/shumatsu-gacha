@@ -1,0 +1,7 @@
+# 公開するのは index.html, data.js, cover.jpg だけ
+*
+!.gitignore
+!.nojekyll
+!index.html
+!data.js
+!cover.jpg

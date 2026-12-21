@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>終末SFガチャ</title>
+<meta name="claude:search" content="世界の終わりを描いた小説、映画、マンガ、アニメ、ゲームから一作を選ぶガチャと診断のページ。5つの質問に答えるか運まかせで引くと、カプセルが開き、作品名とあらすじ、どんな終末かを示すカードが出る。黄色と黒の警告色の画面で、『終末SFガイド』で紹介した作品には、紹介した章と本文の一文がつく。10連ガチャ、集めた作品の図鑑、Amazonへのリンク、Xに投稿できるシェア用の文がある。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd400,#141210);--ink:light-dark(#141210,#ffe14a);--card:light-dark(#fffdf2,#211d18);--cardink:light-dark(#141210,#f4efe2);--sub:light-dark(#4a4336,#b9b09a);--red:#e8361d;--line:light-dark(#141210,#ffe14a);--soft:light-dark(#fff3b0,#2c261c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none !important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Hiragino Sans",sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1100px;margin:0 auto}
+.disp{font-family:"Dela Gothic One","Noto Sans JP",sans-serif;font-weight:400}
+header{padding-block:20px 4px}
+h1{font:400 clamp(34px,7vw,52px)/1.05 "Dela Gothic One","Noto Sans JP",sans-serif;margin:0}
+header p{margin:8px 0 0;font-weight:700}
+.pr{font-size:13px;font-weight:400;color:light-dark(#4a4336,#b9b09a)}
+.stripe{height:14px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,transparent 14px 28px)}
+main{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(16px,4vw,44px);align-items:start;padding-block:18px 32px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}}
+.machine{display:flex;flex-direction:column;align-items:center;gap:12px}
+.machine svg{width:min(100%,320px);height:auto}
+.shake #globe{animation:sh .5s ease-in-out 2}
+.drop #cap{animation:dp .7s ease-out}
+@keyframes sh{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+@keyframes dp{0%{transform:translateY(-60px) scale(.6);opacity:0}70%{transform:translateY(6px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.shake #globe,.drop #cap{animation:none}}
+button{font:inherit;cursor:pointer;color:inherit}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tabs button{min-height:48px;padding:8px 18px;border:3px solid var(--line);border-radius:999px;background:transparent;font-weight:700}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.big{font:400 21px/1 "Dela Gothic One","Noto Sans JP",sans-serif;background:var(--red);color:#fff !important;border:3px solid var(--line);border-radius:999px;padding:16px 36px;min-height:56px;box-shadow:0 5px 0 var(--line)}
+.big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.big:disabled{opacity:.7}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.opts{display:grid;gap:4px;font-size:14px;width:100%;max-width:340px}
+.opts label{display:flex;gap:10px;align-items:center;min-height:44px}
+.opts input{width:22px;height:22px;accent-color:var(--red);flex:none}
+.count{font-weight:700;font-size:15px}
+.panel{background:var(--card);color:var(--cardink);border:3px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:8px 8px 0 var(--line);min-height:360px}
+.qnum{font-size:14px;font-weight:700;color:var(--sub);margin:0}
+.panel h2{font:400 clamp(24px,4.6vw,34px)/1.2 "Dela Gothic One","Noto Sans JP",sans-serif;margin:6px 0 16px;overflow-wrap:anywhere}
+.choice{display:grid;gap:10px}
+.choice button{text-align:left;min-height:52px;padding:10px 16px;border:2px solid var(--cardink);border-radius:12px;background:transparent;font-weight:700;color:var(--cardink)}
+.choice button:hover{background:var(--soft)}
+.prog{display:flex;gap:6px;margin-bottom:10px}.prog i{flex:1;height:8px;border-radius:4px;background:light-dark(#e6dcc0,#3a3226)}.prog i.on{background:var(--red)}
+.back{margin-top:14px;min-height:44px;padding:6px 14px;border:0;background:transparent;color:var(--sub);text-decoration:underline}
+.res{display:grid;grid-template-columns:118px minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:420px){.res{grid-template-columns:92px minmax(0,1fr)}}
+.cover{aspect-ratio:2/3;border-radius:6px;border:2px solid var(--cardink);padding:8px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-size:12px;line-height:1.3;overflow:hidden;box-shadow:3px 3px 0 var(--cardink)}
+.cover b{font:400 14px/1.2 "Dela Gothic One",sans-serif;overflow-wrap:anywhere}
+.cover small{font-size:11px;opacity:.85}
+.k-nuke{background:linear-gradient(160deg,#e8361d,#5a1206)}.k-plague{background:linear-gradient(160deg,#5f8a3a,#1d2a12)}.k-env{background:linear-gradient(160deg,#1f8fd1,#0b2f4a)}.k-cosmic{background:linear-gradient(160deg,#4b3aa8,#0c0a22)}.k-quiet{background:linear-gradient(160deg,#8a7f6d,#2b2620)}
+.rar{display:inline-block;font:400 14px/1 "Dela Gothic One",sans-serif;padding:7px 10px;border-radius:8px;color:#fff;margin-right:6px}
+.r1{background:#6b6355}.r2{background:#1f6fd1}.r3{background:#8a3a1f}.r4{background:linear-gradient(90deg,#1aa260,#1f6fd1)}
+.rssr{background:linear-gradient(100deg,#b8860b,#ffd400 30%,#e8361d 55%,#b14fd1 80%,#1f6fd1);color:#141210;font-size:17px;padding:8px 12px;box-shadow:0 0 0 2px #141210}
+.rsr{background:linear-gradient(100deg,#6a7b8c,#dfe7ee 45%,#6a7b8c);color:#141210;box-shadow:0 0 0 2px #141210}
+.panel.fx-ssr{border-color:#b8860b;box-shadow:8px 8px 0 #b8860b,0 0 0 4px #ffd400 inset;animation:glow 2.4s ease-in-out 2}
+.panel.fx-sr{box-shadow:8px 8px 0 #6a7b8c,0 0 0 3px #c9d4de inset}
+@keyframes glow{50%{box-shadow:8px 8px 0 #b8860b,0 0 0 4px #ffd400 inset,0 0 36px 6px rgba(255,212,0,.7)}}
+.burst{display:block;font:400 clamp(30px,7vw,46px)/1 "Dela Gothic One",sans-serif;letter-spacing:.06em;margin:0 0 12px;background:linear-gradient(100deg,#b8860b,#ffd400 30%,#e8361d 55%,#b14fd1 80%,#1f6fd1);-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+.burst.sr{background:linear-gradient(100deg,#4b5b6b,#9fb3c4 45%,#4b5b6b);-webkit-background-clip:text;background-clip:text;font-size:clamp(24px,5vw,34px)}
+.burst small{display:block;font:700 13px/1.4 "Noto Sans JP",sans-serif;color:var(--sub);-webkit-text-fill-color:var(--sub);letter-spacing:0;margin-top:6px}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
+.quote{margin:16px 0 4px;padding:14px 16px 12px;border:3px solid #b8860b;border-radius:12px;background:light-dark(#fff8d6,#2e2614)}
+.quote p{margin:0;font-size:18px;font-weight:700;line-height:1.7}
+.quote p::before{content:"「"}.quote p::after{content:"」"}
+.quote cite{display:block;margin-top:8px;font-style:normal;font-size:13px;color:var(--sub)}
+@media (prefers-reduced-motion: reduce){.panel.fx-ssr,.burst{animation:none}}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:5px 9px;border-radius:8px;border:2px solid var(--red);color:var(--red);margin-top:6px}
+.res h2{margin:8px 0 2px;font-size:clamp(22px,4.2vw,30px)}
+.who{font-size:14px;color:var(--sub);margin:0}
+.end{font-size:17px;font-weight:700;margin:14px 0 0;padding:10px 14px;border-left:6px solid var(--red);background:var(--soft)}
+.syn{margin:12px 0 0}
+.act{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.amz{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;background:var(--cardink);color:var(--card);font-weight:700;text-decoration:none}
+.share{display:grid;gap:8px;margin-top:14px}
+.share textarea{width:100%;font:15px/1.5 "Noto Sans JP",sans-serif;padding:10px;border:2px solid var(--sub);border-radius:10px;background:transparent;color:inherit;resize:none}
+.ghost{min-height:44px;padding:8px 16px;border:2px solid currentColor;border-radius:999px;background:transparent;font-weight:700}
+.alt{margin-top:18px;border-top:2px dashed var(--sub);padding-top:12px}
+.alt p{margin:0 0 6px;font-size:14px;font-weight:700;color:var(--sub)}
+.alt button{display:block;width:100%;text-align:left;min-height:44px;border:0;background:transparent;padding:6px 0;font-weight:700;color:var(--cardink);text-decoration:underline}
+.empty{display:flex;flex-direction:column;justify-content:center;gap:10px;color:var(--sub)}
+.book{background:var(--ink);color:var(--bg);padding-block:28px}
+.book .wrap{display:grid;grid-template-columns:110px minmax(0,1fr);gap:20px;align-items:center}
+.bcover{display:block;width:100%;height:auto;aspect-ratio:1008/1480;border:2px solid var(--bg);border-radius:4px;background:#ffd400}
+.book h3{font:400 clamp(20px,4vw,28px)/1.3 "Dela Gothic One","Noto Sans JP",sans-serif;margin:4px 0 6px}
+.book p{margin:0}
+.book a{display:inline-flex;align-items:center;min-height:46px;margin-top:12px;padding:8px 20px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none}
+.foot{padding-block:24px 36px;font-size:13px}
+.bookbtn{display:inline-flex;align-items:center;min-height:46px;padding:8px 18px;border-radius:999px;background:var(--red);color:#fff;font-weight:700;text-decoration:none;border:2px solid var(--cardink)}
+.bookbtn.quiet{background:transparent;color:var(--cardink);border-color:var(--red)}
+.xpost{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:#141210;color:#fff;font-weight:700;text-decoration:none}
+.pulls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.big.ten{background:#141210;color:#ffd400 !important}
+.zukan{width:100%;max-width:340px;font-size:14px}
+.zukan summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.zukan h4{margin:10px 0 4px;font-size:14px}
+.zukan ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.zukan li button{border:2px solid var(--line);border-radius:999px;background:transparent;padding:4px 10px;min-height:36px;font-size:13px;font-weight:700}
+.zukan .none{color:var(--sub);font-size:13px;margin:0}
+.ten-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(min-width:520px){.ten-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ten-grid button{display:flex;flex-direction:column;gap:6px;text-align:left;border:2px solid var(--cardink);border-radius:10px;background:transparent;padding:8px;min-height:120px;color:var(--cardink);animation:pop .45s cubic-bezier(.2,1.6,.4,1) both}
+.ten-grid button b{font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+.ten-grid button small{font-size:12px;color:var(--sub)}
+.ten-grid .rar{font-size:12px;padding:5px 7px;align-self:flex-start;margin:0}
+.ten-grid .t2{border:3px solid #b8860b;box-shadow:0 0 0 3px #ffd400 inset}
+.ten-grid .t1{border:3px solid #6a7b8c}
+.backten{margin-bottom:10px}
+.omen-ssr #globe>circle{filter:drop-shadow(0 0 14px #ffd400) drop-shadow(0 0 28px #e8361d)}
+.omen-sr #globe>circle{filter:drop-shadow(0 0 12px #c9d4de)}
+.omen-ssr #cap circle{fill:url(#rb)}
+.omen-sr #cap circle{fill:#c9d4de}
+@media(prefers-reduced-motion:reduce){.ten-grid button{animation:none}}
+.foot p{margin:0 0 8px}
+</style>
+</head>
+<body>
+<div class="stripe"></div>
+<header class="band"><div class="wrap">
+<h1>終末SFガチャ</h1>
+<p>あなたに届く、世界の終わりはどれ？</p>
+<p class="pr">このページにはAmazonアソシエイトのリンクが含まれます。</p>
+</div></header>
+
+<main class="band wrap">
+<div class="machine" id="mach">
+<div class="tabs"><button type="button" id="tQuiz" aria-pressed="true">質問に答えて選ぶ</button><button type="button" id="tGacha" aria-pressed="false">運まかせで引く</button></div>
+<svg viewBox="0 0 360 400" role="img" aria-label="ガチャの機械">
+<defs>
+<radialGradient id="gl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#cfe8f2" stop-opacity=".55"/></radialGradient>
+<linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#ffd400"/><stop offset=".5" stop-color="#e8361d"/><stop offset="1" stop-color="#b14fd1"/></linearGradient>
+<linearGradient id="bd" x1="0" x2="1"><stop offset="0" stop-color="#e8361d"/><stop offset="1" stop-color="#a8200c"/></linearGradient>
+</defs>
+<ellipse cx="180" cy="388" rx="120" ry="10" fill="#000" opacity=".18"/>
+<g id="globe" style="transform-origin:180px 150px">
+<circle cx="180" cy="130" r="112" fill="url(#gl)" stroke="#141210" stroke-width="5"/>
+<g stroke="#141210" stroke-width="3">
+<circle cx="120" cy="170" r="24" fill="#ffd400"/><path d="M96 170h48"/>
+<circle cx="172" cy="196" r="24" fill="#e8361d"/><path d="M148 196h48"/>
+<circle cx="228" cy="172" r="24" fill="#1f6fd1"/><path d="M204 172h48"/>
+<circle cx="146" cy="128" r="22" fill="#1aa260"/><path d="M124 128h44"/>
+<circle cx="204" cy="122" r="22" fill="#fffdf2"/><path d="M182 122h44"/>
+<circle cx="176" cy="80" r="20" fill="#4b3aa8"/><path d="M156 80h40"/>
+<circle cx="248" cy="216" r="20" fill="#ffd400"/><path d="M228 216h40"/>
+</g>
+<path d="M110 60q30-30 70-34" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round" opacity=".8"/>
+</g>
+<path d="M88 232h184l18 150H70z" fill="url(#bd)" stroke="#141210" stroke-width="5" stroke-linejoin="round"/>
+<rect x="110" y="260" width="140" height="36" rx="6" fill="#141210"/>
+<text x="180" y="285" text-anchor="middle" fill="#ffd400" font-family="Dela Gothic One, sans-serif" font-size="17">THE END</text>
+<circle cx="140" cy="335" r="20" fill="#fffdf2" stroke="#141210" stroke-width="4"/><path d="M128 335h24" stroke="#141210" stroke-width="6" stroke-linecap="round"/>
+<rect x="190" y="318" width="64" height="44" rx="8" fill="#141210"/>
+<g id="cap"><circle cx="222" cy="342" r="15" fill="#ffd400" stroke="#fffdf2" stroke-width="3"/><path d="M207 342h30" stroke="#fffdf2" stroke-width="3"/></g>
+</svg>
+<div class="pulls" id="pulls" hidden><button class="big" id="pull" type="button">ガチャを引く</button><button class="big ten" id="pull10" type="button">10連で引く</button></div>
+<div class="count" id="count"></div>
+<details class="zukan" id="zukan"><summary id="zsum">図鑑を見る</summary><div id="zbody"></div></details>
+<div class="opts">
+<label><input type="checkbox" id="optIn" checked> 『終末SFガイド』で紹介した作品も候補に入れる</label>
+<label><input type="checkbox" id="optFx" checked> 本書で紹介した作品には、章と本文の一文を表示する</label>
+</div>
+</div>
+
+<section class="panel" id="panel" aria-live="polite"></section>
+</main>
+
+<section class="book band"><div class="wrap">
+<img class="bcover" src="cover.jpg" width="480" height="705" alt="『終末SFガイド 世界を終わらせないための想像力』の表紙">
+<div>
+<p id="bookLead">もっと終末を味わいたい人へ</p>
+<h3>『終末SFガイド 世界を終わらせないための想像力』</h3>
+<p>冬木糸一／Pヴァイン／2026年12月18日発売／2,420円（税込）<br>小説、映画、マンガ、アニメ、ゲームの名作を、終わり方のテーマごとに紹介するガイドブック。</p>
+<a href="https://www.amazon.co.jp/dp/4911484225?tag=huyukiitoichi-22" target="_blank" rel="noopener sponsored">Amazonで見る</a>
+</div>
+</div></section>
+
+<section class="foot band"><div class="wrap">
+<p>Amazonのアソシエイトとして、冬木糸一は適格販売により収入を得ています。</p>
+<p>作品紹介の文は、このページのために書いたものです。作品カードの色は、何が世界を終わらせるかを表しています（赤＝核と戦争、緑＝疫病や怪物、青＝気候や天変地異、紫＝宇宙から来るもの、灰＝理由のわからない終わり）。</p>
+<button type="button" class="ghost" id="reset">集めた記録を消す</button>
+</div></section>
+<div class="stripe"></div>
+
+<script src="data.js"></script>
+<script>
+{
+const CH=["","第1章 核戦争と全面破滅の想像力","第2章 感染、孤独、暴力","第3章 環境が変わった世界を生きる","第4章 終末の日常、静かな滅び","第5章 人類以後の世界","第6章 人類の変質と継承","第7章 宇宙的終末・時間的スケールの終末","最終章 終末後に何を残すか"];
+const TAG="huyukiitoichi-22";
+const BOOK="https://www.amazon.co.jp/dp/4911484225?tag="+TAG;
+// 公開したページのURL。GitHub Pages などに置けばそのURLが自動で入る。固定したいときはここに書く
+const SITE=/^https?:$/.test(location.protocol)&&!/claude|localhost|127\.0\.0\.1/.test(location.hostname)?location.origin+location.pathname:"";
+const tail=s=>SITE?s.replace(/\n(#[^\n]*)$/,"\n"+SITE+"\n$1"):s;
+const chn=w=>CH[w[4]].split(" ")[0];
+const Q=[
+ {k:3,w:0,q:"どの形で味わいたい？",o:[["小説で読む","n"],["映画で観る","f"],["マンガ・アニメで","c"],["ゲームで遊ぶ","g"],["なんでもいい","*"]]},
+ {k:5,w:3,q:"世界を終わらせるのは？",o:[["核と戦争","nuke"],["疫病や怪物","plague"],["気候や天変地異","env"],["宇宙から来るもの","cosmic"],["理由はよくわからない","quiet"]]},
+ {k:6,w:2,q:"いつを見届けたい？",o:[["終わっていく、その最中","mid"],["終わったあとを生きる","after"],["はるか遠い未来","far"]]},
+ {k:7,w:3,q:"見終えたあと、どうなっていたい？",o:[["打ちのめされたい","dark"],["静かに浸りたい","calm"],["希望がほしい","hope"]]},
+ {k:8,w:2,q:"誰のそばで見届けたい？",o:[["ひとりか少人数の旅","solo"],["社会や大勢の人びと","society"],["人間じゃない者","nonhuman"]]}
+];
+const tier=w=>st.fx?w[12]:0;
+const RAR=w=>tier(w)===2?["本書で紹介","rssr"]:tier(w)===1?["本書のおすすめ","rsr"]:w[7]==="hope"?["希望","r4"]:w[5]==="cosmic"?["宇宙規模","r3"]:w[6]==="far"?["人類以後","r2"]:["文明の終わり","r1"];
+const where=w=>w[13]==="col"?`${CH[w[4]].split(" ")[0]}のコラムで紹介`:`${CH[w[4]].split(" ")[0]}の章末おすすめで紹介`;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const amz=w=>"https://www.amazon.co.jp/s?k="+encodeURIComponent(w[0]+" "+w[1].replace(/ ほか$/,"").replace(/（[^）]*）/g,""))+"&tag="+TAG;
+let st={got:[],last:-1,mode:"quiz",step:0,ans:[],alts:[],inBook:true,fx:true,ten:[],view:"one"};
+const save=()=>{try{localStorage.setItem("shumatsu-gacha2",JSON.stringify(st))}catch(e){}};
+const load=d=>{if(d&&Array.isArray(d.got))st=Object.assign(st,d);else{try{const s=JSON.parse(localStorage.getItem("shumatsu-gacha2"));if(s&&Array.isArray(s.got))st=Object.assign(st,s)}catch(e){}}};
+const pool=()=>W.map((w,i)=>i).filter(i=>st.inBook||!W[i][4]);
+const pickOne=p=>p[Math.floor(Math.random()*p.length)];
+function cover(w){return `<div class="cover k-${w[5]}" aria-hidden="true"><small>${esc(w[2])}</small><b>${esc(w[0])}</b><small>${esc(w[1])}</small></div>`}
+function result(i,alts){
+  const w=W[i],[rl,rc]=RAR(w),t=tier(w);
+  const share=tail(t===2?`終末SFガチャで『${w[0]}』を引いた。\n「${w[13]}」\n（『終末SFガイド』${chn(w)}より）\n#終末SFガチャ #終末SFガイド`:t===1?`終末SFガチャで『${w[0]}』を引いた。『終末SFガイド』${where(w)}されている一作。\n#終末SFガチャ #終末SFガイド`:`終末SFガチャで『${w[0]}』が出た。${w[9]}\n#終末SFガチャ`);
+  const bookBtn=t?`<a class="bookbtn" href="${esc(BOOK)}" target="_blank" rel="noopener sponsored">${t===2?"この作品を紹介した本を見る":"おすすめしている本を見る"}</a>`:`<a class="bookbtn quiet" href="${esc(BOOK)}" target="_blank" rel="noopener sponsored">終末SFの本を見る</a>`;
+  const backTen=st.mode==="gacha"&&st.ten.length&&st.view==="tenpick"?'<button type="button" class="ghost backten" id="backten">10連の結果に戻る</button>':"";
+  $("bookLead").textContent=t===2?`この作品は本書の${CH[w[4]].split(" ")[0]}で紹介しています`:t===1?`この作品は本書の${where(w).replace("で紹介","")}に挙げています`:"もっと終末を味わいたい人へ";
+  $("panel").className="panel"+(t===2?" fx-ssr":t===1?" fx-sr":"");
+  const head=t===2?`<p class="burst">本書で紹介<small>『終末SFガイド』${esc(CH[w[4]])}で紹介した作品</small></p>`:t===1?`<p class="burst sr">本書のおすすめ<small>『終末SFガイド』${esc(where(w))}</small></p>`:"";
+  const quote=t===2&&w[13]?`<blockquote class="quote"><p>${esc(w[13])}</p><cite>『終末SFガイド』${esc(CH[w[4]].split(" ")[0])}より</cite></blockquote>`:"";
+  $("panel").innerHTML=`${backTen}${head}<div class="res">${cover(w)}<div><span class="rar ${rc}">${esc(rl)}</span><h2>${esc(w[0])}</h2><p class="who">${esc(w[1])}／${esc(w[2])}</p></div></div>
+${quote}<p class="end">${esc(w[9])}</p><p class="syn">${esc(w[10])}</p>
+<div class="act"><a class="amz" href="${esc(amz(w))}" target="_blank" rel="noopener sponsored">作品をAmazonで探す</a>${bookBtn}${st.mode==="quiz"?'<button type="button" class="ghost" id="again">もう一度診断する</button>':""}</div>
+<div class="share"><label for="stext" class="qnum">シェア用の文</label><textarea id="stext" rows="3" readonly>${esc(share)}</textarea><div class="act" style="margin:0"><button type="button" class="ghost" id="copy">文をコピー</button><a class="xpost" href="https://x.com/intent/post?text=${encodeURIComponent(share)}" target="_blank" rel="noopener">Xでポストする</a><span id="copied" class="qnum"></span></div></div>
+${alts&&alts.length?`<div class="alt"><p>ほかの候補</p>${alts.map(j=>`<button type="button" data-j="${j}">${esc(W[j][0])}（${esc(W[j][2])}）</button>`).join("")}</div>`:""}`;
+  $("copy").onclick=()=>{const t=$("stext");const fb=()=>{t.select();$("copied").textContent="文を選びました。長押しでコピーできます"};try{navigator.clipboard.writeText(t.value).then(()=>{$("copied").textContent="コピーしました"},fb)}catch(e){fb()}};
+  if($("backten"))$("backten").onclick=()=>{st.view="ten";save();showTen()};
+  if($("again"))$("again").onclick=()=>{st.step=0;st.ans=[];st.last=-1;save();render()};
+  $("panel").querySelectorAll("[data-j]").forEach(b=>b.onclick=()=>{const j=+b.dataset.j,rest=[st.last,...alts.filter(x=>x!==j)];st.last=j;st.alts=rest;got(j);save();result(j,rest)});
+}
+function got(i){if(!st.got.includes(i))st.got.push(i);count()}
+function count(){const p=pool(),g=new Set(st.got);$("count").textContent=`集めた作品 ${p.filter(i=>g.has(i)).length} / ${p.length}`;
+  const by=[2,1,0].map(t=>p.filter(i=>tier(W[i])===t));
+  const nm=["そのほかの作品","本書のおすすめ","本書で紹介"],hit=by.map(a=>a.filter(i=>g.has(i)));
+  $("zsum").textContent=st.fx&&st.inBook?`図鑑を見る（本書で紹介 ${hit[0].length}/${by[0].length}）`:"図鑑を見る";
+  $("zbody").innerHTML=[0,1,2].filter(k=>by[k].length).map(k=>`<h4>${st.fx&&st.inBook?nm[2-k]+" ":""}${hit[k].length} / ${by[k].length}</h4>${hit[k].length?`<ul>${hit[k].map(i=>`<li><button type="button" data-z="${i}">${esc(W[i][0])}</button></li>`).join("")}</ul>`:'<p class="none">まだ出ていません</p>'}`).join("");
+  $("zbody").querySelectorAll("[data-z]").forEach(b=>b.onclick=()=>{const i=+b.dataset.z;st.last=i;st.alts=[];st.view="one";if(st.mode==="quiz")st.step=Q.length;save();result(i,[]);$("panel").scrollIntoView?.({behavior:"smooth",block:"start"})});
+}
+function quiz(){
+  const q=Q[st.step];$("panel").className="panel";
+  $("panel").innerHTML=`<div class="prog">${Q.map((x,k)=>`<i class="${k<=st.step?"on":""}"></i>`).join("")}</div><p class="qnum">質問 ${st.step+1} / ${Q.length}</p><h2>${esc(q.q)}</h2><div class="choice">${q.o.map((o,k)=>`<button type="button" data-k="${k}">${esc(o[0])}</button>`).join("")}</div>${st.step?'<button type="button" class="back" id="qback">ひとつ前に戻る</button>':""}`;
+  $("panel").querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{st.ans[st.step]=q.o[+b.dataset.k][1];st.step++;save();st.step>=Q.length?decide():quiz()});
+  if($("qback"))$("qback").onclick=()=>{st.step--;save();quiz()};
+}
+const hsh=(key,i)=>{let h=2166136261;const t=key+"#"+i;for(let c=0;c<t.length;c++){h^=t.charCodeAt(c);h=Math.imul(h,16777619)}return (h>>>0)/4294967296};
+const base=(w,ans)=>{let s=0;Q.forEach((q,k)=>{const a=ans[k];if(!a||a==="*")return;if(k===0){if(w[3]!==a)s-=100}else if(w[q.k]===a)s+=q.w});return s};
+const TOPMAP={};
+function topMap(p){
+  const mk=st.inBook?"in":"out";if(TOPMAP[mk])return TOPMAP[mk];
+  const combos=[[]];Q.forEach(q=>{const n=[];combos.forEach(c=>q.o.forEach(o=>n.push(c.concat(o[1]))));combos.splice(0,combos.length,...n)});
+  const keys=combos.map(c=>c.join("|"));
+  const cand=combos.map((c,ci)=>{let mx=-1e9,ts=[];p.forEach(i=>{const s=base(W[i],c);if(s>mx){mx=s;ts=[i]}else if(s===mx)ts.push(i)});return ts.sort((a,b)=>hsh(keys[ci],b)-hsh(keys[ci],a))});
+  const own=new Map(),asg=new Array(combos.length).fill(-1);
+  const aug=(ci,seen)=>{for(const i of cand[ci]){if(seen.has(i))continue;seen.add(i);const o=own.get(i);if(o===undefined||aug(o,seen)){own.set(i,ci);asg[ci]=i;return true}}return false};
+  const order=combos.map((c,i)=>i).sort((a,b)=>cand[a].length-cand[b].length||a-b);
+  order.forEach(ci=>aug(ci,new Set()));
+  const m={};keys.forEach((k,ci)=>{if(asg[ci]>=0)m[k]=asg[ci]});
+  return TOPMAP[mk]=m;
+}
+function decide(){
+  const key=st.ans.join("|"),p=pool();
+  const sc=p.map(i=>[i,base(W[i],st.ans)+hsh(key,i)*.6]).sort((a,b)=>b[1]-a[1]);
+  const mapped=topMap(p)[key],top=mapped!==undefined?mapped:sc[0][0],alts=sc.filter(x=>x[0]!==top).slice(0,2).map(x=>x[0]);
+  spin(()=>{st.last=top;st.alts=alts;got(top);save();result(top,alts)},tier(W[top]));
+}
+function spin(done,t){
+  const m=$("mach"),quick=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("pull").disabled=$("pull10").disabled=true;m.classList.remove("drop","omen-ssr","omen-sr");m.classList.add("shake");
+  if(t===2)m.classList.add("omen-ssr");else if(t===1)m.classList.add("omen-sr");
+  setTimeout(()=>{m.classList.remove("shake");m.classList.add("drop");$("pull").disabled=$("pull10").disabled=false;done();if(matchMedia("(max-width:760px)").matches)$("panel").scrollIntoView({behavior:quick?"auto":"smooth",block:"start"})},quick?0:t===2?1600:1000);
+}
+function pull(){
+  const p=pool();let i=pickOne(p);
+  if(p.length>1&&i===st.last)i=pickOne(p.filter(j=>j!==st.last));
+  spin(()=>{st.last=i;st.alts=[];st.view="one";got(i);save();result(i,[]);$("pull").textContent="もう1回引く"},tier(W[i]));
+}
+function pull10(){
+  const p=pool().slice(),out=[];
+  for(let k=0;k<10&&p.length;k++){const i=pickOne(p);out.push(i);p.splice(p.indexOf(i),1)}
+  spin(()=>{st.ten=out;st.view="ten";st.last=out[0];st.alts=[];out.forEach(got);save();showTen()},Math.max(...out.map(i=>tier(W[i]))));
+}
+function showTen(){
+  const best=Math.max(...st.ten.map(i=>tier(W[i])));
+  $("panel").className="panel"+(best===2?" fx-ssr":best===1?" fx-sr":"");
+  $("bookLead").textContent=best?"10連に出た作品のうち、本書で紹介した作品があります":"もっと終末を味わいたい人へ";
+  const n2=st.ten.filter(i=>tier(W[i])===2).length,n1=st.ten.filter(i=>tier(W[i])===1).length;
+  $("panel").innerHTML=`${best===2?'<p class="burst">本書で紹介<small>『終末SFガイド』で紹介した作品が出ました</small></p>':best===1?'<p class="burst sr">本書のおすすめ<small>『終末SFガイド』のおすすめ作が出ました</small></p>':""}<h2>10連の結果</h2><p class="qnum">${st.fx&&(n2||n1)?`本書で紹介 ${n2}・おすすめ ${n1}　`:""}カードを押すと詳しく見られます</p><div class="ten-grid">${st.ten.map((i,k)=>{const w=W[i],[rl,rc]=RAR(w),t=tier(w);return `<button type="button" class="t${t}" data-t="${i}" style="animation-delay:${k*60}ms"><span class="rar ${rc}">${esc(rl)}</span><b>${esc(w[0])}</b><small>${esc(w[2])}</small></button>`}).join("")}</div>`;
+  $("panel").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const i=+b.dataset.t;st.last=i;st.view="tenpick";save();result(i,[])});
+  $("pull").textContent="1回引く";$("pull10").textContent="もう一度10連";
+}
+function render(){
+  $("tQuiz").setAttribute("aria-pressed",st.mode==="quiz");$("tGacha").setAttribute("aria-pressed",st.mode==="gacha");
+  $("pulls").hidden=st.mode!=="gacha";count();
+  if(st.mode==="gacha"&&st.view==="ten"&&st.ten.length&&st.ten.every(i=>st.inBook||!W[i][4]))return showTen();
+  if(st.last>=0&&(st.inBook||!W[st.last][4])&&(st.mode==="gacha"||st.step>=Q.length))return result(st.last,st.alts);
+  $("bookLead").textContent="もっと終末を味わいたい人へ";
+  if(st.mode==="quiz"){if(st.step>=Q.length){st.step=0;st.ans=[]}return quiz()}
+  $("panel").className="panel";$("panel").innerHTML='<div class="empty" style="min-height:300px"><h2 style="color:var(--cardink)">運まかせで一作</h2><p>ボタンを押すと、終末を描いた作品がひとつ出ます。</p></div>';
+}
+function start(d){
+  load(d);if(typeof st.fx!=="boolean")st.fx=true;if(!Array.isArray(st.ten))st.ten=[];if(!st.view)st.view="one";delete st.mark;$("optIn").checked=!!st.inBook;$("optFx").checked=!!st.fx;
+  $("tQuiz").onclick=()=>{st.mode="quiz";st.view="one";st.last=-1;st.step=0;st.ans=[];save();render()};
+  $("tGacha").onclick=()=>{st.mode="gacha";st.last=-1;st.ten=[];st.view="one";save();render();$("pull").textContent="ガチャを引く";$("pull10").textContent="10連で引く"};
+  $("pull").onclick=pull;$("pull10").onclick=pull10;
+  $("optIn").onchange=e=>{st.inBook=e.target.checked;save();render()};
+  $("optFx").onchange=e=>{st.fx=e.target.checked;save();render()};
+  $("reset").onclick=()=>{st.got=[];save();count()};
+  window.claude?.hot?.snapshot?.(()=>st);
+  addEventListener("claude:export",e=>e.detail.setRows("#panel",W.filter((w,i)=>st.inBook||!w[4]).map(w=>({"作品":w[0],"作者":w[1],"媒体":w[2],"一言":w[9],"あらすじ":w[10]}))));
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
